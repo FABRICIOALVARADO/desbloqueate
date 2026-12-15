@@ -9,7 +9,8 @@ function str(value,max,required=false){
   return value.trim();
 }
 function whole(n,min,max){if(!Number.isInteger(n)||n<min||n>max)fail(400,'Revisa el precio y la cantidad.');return n}
-async function verify(user,pwd){
+async function verify(user,pwd,db){
+  const ACCOUNTS=await db.accounts();
   const record=Object.hasOwn(ACCOUNTS,user)?ACCOUNTS[user]:ACCOUNTS.mozo;
   const key=await crypto.subtle.importKey('raw',enc.encode(pwd),'PBKDF2',false,['deriveBits']);
   const hash=hex(await crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode(record.s),iterations:100000,hash:'SHA-256'},key,256));
@@ -29,7 +30,7 @@ async function api(req,env,url){
   const ck=(val,age)=>'king_session='+val+'; Path=/; HttpOnly; SameSite=Lax; Max-Age='+age+(url.protocol==='https:'?'; Secure':'');
   if(p==='/api/login'&&post){
     const u=str(b.user,32,true).toLowerCase(),pw=str(b.password,180,true);
-    if(!await verify(u,pw))fail(401,'Usuario o contraseña incorrectos.');
+    if(!await verify(u,pw,db))fail(401,'Usuario o contraseña incorrectos.');
     const token=hex(crypto.getRandomValues(new Uint8Array(32)));
     await db.login(await digest(token),u,Date.now()+86400000);
     return json({role:u},200,{'Set-Cookie':ck(token,86400)});

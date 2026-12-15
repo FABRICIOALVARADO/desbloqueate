@@ -1,11 +1,12 @@
 export class HostedDatabase {
-  constructor(url,key,secret){this.url=url+'/rest/v1/';this.headers={apikey:key,'x-comanda-access':secret,'Content-Type':'application/json'}}
+  constructor(url,key){this.url=url+'/rest/v1/';this.headers={apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json'}}
   async rows(table,params={},method='GET',body,prefer='return=representation'){
     const target=new URL(table,this.url);for(const [k,v] of Object.entries(params))target.searchParams.set(k,v);
     const response=await fetch(target,{method,headers:{...this.headers,Prefer:prefer},body:body===undefined?undefined:JSON.stringify(body),signal:AbortSignal.timeout(15000)});
     if(!response.ok){console.error('Database operation',table,method,response.status,(await response.json().catch(()=>({}))).code);throw Error('Database unavailable')}
     const text=await response.text();return text?JSON.parse(text):[]
   }
+  async accounts(){const rows=await this.rows("staff_accounts",{select:"role,salt,verifier"});return Object.fromEntries(rows.map(r=>[r.role,{s:r.salt,h:r.verifier}]))}
   async products(){return {results:await this.rows('products',{select:'data,version'})}}
   async session(t){return (await this.rows('sessions',{select:'role',token:'eq.'+t,expires:'gt.'+Date.now(),limit:1}))[0]}
   async login(token,role,expires){await this.rows('sessions',{expires:'lte.'+Date.now()},'DELETE',undefined,'return=minimal');await this.rows('sessions',{},'POST',{token,role,expires},'return=minimal')}

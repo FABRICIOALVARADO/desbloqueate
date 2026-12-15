@@ -1,16 +1,18 @@
 import http from 'node:http';
-import {networkInterfaces} from 'node:os';
-import app from './dist/server/index.js';
-import {HostedDatabase} from './src/database.mjs';
-const remote=process.env.SUPABASE_URL;
-if(process.env.RENDER&&(!remote||!process.env.DB_ACCESS||!process.env.DB_KEY))throw Error('Falta la configuración de base de datos de Render');
-const DB=remote?new HostedDatabase(remote,process.env.DB_KEY,process.env.DB_ACCESS):new (await import('./src/local.mjs')).LocalDatabase(process.env.DATA_FILE||'data/comanda.sqlite');
-const port=Number(process.env.PORT)||3137;
+import fs from 'node:fs/promises';
+const backend=process.env.COMANDA_API || 'https://oyfaauqnpnbycyjucfau.supabase.co/functions/v1/comanda';
+const files={'/':['index.html','text/html'],'/app.js':['app.js','text/javascript'],'/style.css':['style.css','text/css']};
+const assets=new Map(await Promise.all(Object.entries(files).map(async([p,[file,type]])=>[p,{type,body:await fs.readFile(new URL('./src/'+file,import.meta.url))}])));
 const server=http.createServer(async(req,res)=>{try{
- const url=new URL(req.url,(process.env.RENDER?'https://':'http://')+req.headers.host);
- if(url.pathname==='/healthz'){const reply=await DB.products();res.writeHead(Array.isArray(reply.results)?200:503);return res.end('ok')}
- const chunks=[];let size=0;for await(const chunk of req){size+=chunk.length;if(size>50000){res.writeHead(413);return res.end()}chunks.push(chunk)}
- const request=new Request(url,{method:req.method,headers:req.headers,body:chunks.length?Buffer.concat(chunks):undefined});
- const out=await app.fetch(request,{DB});res.writeHead(out.status,Object.fromEntries(out.headers));res.end(Buffer.from(await out.arrayBuffer()));
- }catch(e){console.error(e.message);res.writeHead(503);res.end('Servicio temporalmente no disponible.')}});
-server.listen(port,'0.0.0.0',()=>{console.log('Comanda King escuchando en puerto '+port);if(!remote){console.log('En esta PC: http://localhost:'+port);for(const rows of Object.values(networkInterfaces()))for(const r of rows||[])if(r.family==='IPv4'&&!r.internal)console.log('En tu Wi-Fi: http://'+r.address+':'+port)}});
+ const url=new URL(req.url,'http://localhost');const asset=assets.get(url.pathname);
+ if(req.method==='GET'&&asset){res.writeHead(200,{'Content-Type':asset.type+'; charset=utf-8','X-Content-Type-Options':'nosniff','Cache-Control':'no-cache'});return res.end(asset.body)}
+ if(url.pathname==='/healthz'){res.writeHead(200);return res.end('ok')}
+ if(!/^\/api\/(login|me|menu|orders|status|product|logout)$/.test(url.pathname)||!['GET','POST'].includes(req.method)){res.writeHead(404);return res.end()}
+ if(req.method==='POST'&&req.headers.origin&&new URL(req.headers.origin).host!==req.headers.host){res.writeHead(403);return res.end()}
+ const parts=[];let n=0;for await(const part of req){n+=part.length;if(n>50000){res.writeHead(413);return res.end()}parts.push(part)}
+ const headers={'Content-Type':'application/json',Cookie:req.headers.cookie||''};
+ const response=await fetch(backend+url.pathname+url.search,{method:req.method,headers,redirect:'error',body:parts.length?Buffer.concat(parts):undefined,signal:AbortSignal.timeout(22000)});
+ const out={'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'};const cookie=response.headers.get('set-cookie');if(cookie)out['Set-Cookie']=cookie;
+ res.writeHead(response.status,out);res.end(await response.text());
+ }catch(e){console.error(e.message);res.writeHead(503,{'Content-Type':'application/json'});res.end(JSON.stringify({error:'Se interrumpió la conexión. Intenta de nuevo.'}))}});
+server.listen(Number(process.env.PORT)||3137,'0.0.0.0');
