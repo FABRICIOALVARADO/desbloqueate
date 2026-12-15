@@ -1,48 +1,12 @@
 {
-  "name": "desbloqueate",
-  "version": "0.3.0",
-  "description": "Desbloquéate UC: organización universitaria con control del estudiante",
-  "author": "Fabricio Alvarado Mauricio",
+  "name": "comanda-king",
   "private": true,
-  "scripts": {
-    "ng": "ng",
-    "start": "node --env-file-if-exists=.env server/index.mjs",
-    "build": "ng build",
-    "watch": "ng build --watch --configuration development",
-    "dev": "ng serve --proxy-config proxy.conf.json",
-    "test": "node --test tests/*.test.mjs",
-    "data:refresh": "node scripts/import-curriculum.mjs"
-  },
-  "dependencies": {
-    "@angular/common": "20.3.34",
-    "@angular/compiler": "20.3.34",
-    "@angular/core": "20.3.34",
-    "@angular/forms": "20.3.34",
-    "@angular/platform-browser": "20.3.34",
-    "@types/three": "^0.180.0",
-    "bootstrap": "^5.3.3",
-    "bootstrap-icons": "^1.11.3",
-    "dayjs": "^1.11.10",
-    "express": "^5.1.0",
-    "google-auth-library": "^10.3.0",
-    "lottie-web": "5.13.0",
-    "mammoth": "1.11.0",
-    "multer": "^2.0.2",
-    "pg": "8.16.3",
-    "rxjs": "~7.8.0",
-    "sweetalert2": "^11.10.8",
-    "three": "^0.180.0",
-    "tslib": "^2.6.2",
-    "web-push": "3.6.7",
-    "zone.js": "~0.15.1"
-  },
-  "devDependencies": {
-    "@angular-devkit/build-angular": "20.3.42",
-    "@angular/cli": "20.3.42",
-    "@angular/compiler-cli": "20.3.34",
-    "typescript": "~5.9.3"
-  },
+  "type": "module",
   "engines": {
-    "node": ">=24.0.0"
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node server.mjs"
   }
 }

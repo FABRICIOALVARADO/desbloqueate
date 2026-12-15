@@ -1,0 +1,551 @@
+[
+ {
+  "id": "p1",
+  "group": "Combos",
+  "name": "Combo 1",
+  "variant": "",
+  "cents": 600,
+  "available": 1,
+  "version": 0
+ },
+ {
+  "id": "p2",
+  "group": "Combos",
+  "name": "Combo 2",
+  "variant": "",
+  "cents": 1000,
+  "available": 1,
+  "version": 0
+ },
+ {
+  "id": "p3",
+  "group": "Platos de fondo",
+  "name": "Fondo chico",
+  "variant": "",
+  "cents": 1200,
+  "available": 1,
+  "version": 0
+ },
+ {
+  "id": "p4",
+  "group": "Platos de fondo",
+  "name": "Fondo mediano",
+  "variant": "",
+  "cents": 1500,
+  "available": 1,
+  "version": 0
+ },
+ {
+  "id": "p5",
+  "group": "Platos de fondo",
+  "name": "Súper King",
+  "variant": "",
+  "cents": 2000,
+  "available": 1,
+  "version": 0
+ },
+ {
+  "id": "p6",
+  "group": "Platos de fondo",
+  "name": "Monstruo",
+  "variant": "",
+  "cents": 2300,
+  "available": 1,
+  "version": 0
+ },
+ {
+  "id": "p7",
+  "group": "Platos de fondo",
+  "name": "Monstrito",
+  "variant": "",
+  "cents": 1800,
+  "available": 1,
+  "version": 0
+ },
+ {
+  "id": "p8",
+  "group": "Platos de fondo",
+  "name": "King a lo pobre",
+  "variant": "",
+  "cents": 1500,
+  "available": 1,
+  "version": 0
+ },
+ {
+  "id": "p9",
+  "group": "Platos de fondo",
+  "name": "Chaufa King",
+  "variant": "",
+  "cents": 2000,
+  "available": 1,
+  "version": 0
+ },
+ {
+  "id": "p10",
+  "group": "Por peso",
+  "name": "Chicharrón de carne",
+  "variant": "¼ kg",
+  "cents": 2400,
+  "available": 1,
+  "version": 0
+ },
+ {
+  "id": "p11",
+  "group": "Por peso",
+  "name": "Chicharrón de carne",
+  "variant": "½ kg",
+  "cents": 4400,
+  "available": 1,
+  "version": 0
+ },
+ {
+  "id": "p12",
+  "group": "Por peso",
+  "name": "Chicharrón de carne",
+  "variant": "1 kg",
+  "cents": 8000,
+  "available": 1,
+  "version": 0
+ },
+ {
+  "id": "p13",
+  "group": "Por peso",
+  "name": "Panceta",
+  "variant": "¼ kg",
+  "cents": 2800,
+  "available": 1,
+  "version": 0
+ },
+ {
+  "id": "p14",
+  "group": "Por peso",
+  "name": "Panceta",
+  "variant": "½ kg",
+  "cents": 4800,
+  "available": 1,
+  "version": 0
+ },
+ {
+  "id": "p15",
+  "group": "Por peso",
+  "name": "Panceta",
+  "variant": "1 kg",
+  "cents": 9000,
+  "available": 1,
+  "version": 0
+ },
+ {
+  "id": "p16",
+  "group": "Guarniciones",
+  "name": "Camote",
+  "variant": "Regular",
+  "cents": 500,
+  "available": 1,
+  "version": 0
+ },
+ {
+  "id": "p17",
+  "group": "Guarniciones",
+  "name": "Camote",
+  "variant": "Grande",
+  "cents": 1000,
+  "available": 1,
+  "version": 0
+ },
+ {
+  "id": "p18",
+  "group": "Guarniciones",
+  "name": "Papa al orégano",
+  "variant": "Regular",
+  "cents": 500,
+  "available": 1,
+  "version": 0
+ },
+ {
+  "id": "p19",
+  "group": "Guarniciones",
+  "name": "Papa al orégano",
+  "variant": "Grande",
+  "cents": 1000,
+  "available": 1,
+  "version": 0
+ },
+ {
+  "id": "p20",
+  "group": "Guarniciones",
+  "name": "Sarsa",
+  "variant": "Regular",
+  "cents": 500,
+  "available": 1,
+  "version": 0
+ },
+ {
+  "id": "p21",
+  "group": "Guarniciones",
+  "name": "Sarsa",
+  "variant": "Grande",
+  "cents": 1000,
+  "available": 1,
+  "version": 0
+ },
+ {
+  "id": "p22",
+  "group": "Guarniciones",
+  "name": "Mote",
+  "variant": "Regular",
+  "cents": 500,
+  "available": 1,
+  "version": 0
+ },
+ {
+  "id": "p23",
+  "group": "Guarniciones",
+  "name": "Mote",
+  "variant": "Grande",
+  "cents": 1000,
+  "available": 1,
+  "version": 0
+ },
+ {
+  "id": "p24",
+  "group": "Jugos",
+  "name": "Papaya",
+  "variant": "",
+  "cents": 600,
+  "available": 0,
+  "version": 0
+ },
+ {
+  "id": "p25",
+  "group": "Jugos",
+  "name": "Naranja",
+  "variant": "",
+  "cents": 600,
+  "available": 0,
+  "version": 0
+ },
+ {
+  "id": "p26",
+  "group": "Jugos",
+  "name": "Piña",
+  "variant": "",
+  "cents": 600,
+  "available": 0,
+  "version": 0
+ },
+ {
+  "id": "p27",
+  "group": "Jugos",
+  "name": "Surtido",
+  "variant": "",
+  "cents": 800,
+  "available": 0,
+  "version": 0
+ },
+ {
+  "id": "p28",
+  "group": "Jugos",
+  "name": "Especial",
+  "variant": "",
+  "cents": 900,
+  "available": 0,
+  "version": 0
+ },
+ {
+  "id": "p29",
+  "group": "Jugos",
+  "name": "Plátano",
+  "variant": "Natural",
+  "cents": 600,
+  "available": 0,
+  "version": 0
+ },
+ {
+  "id": "p30",
+  "group": "Jugos",
+  "name": "Plátano",
+  "variant": "Con leche",
+  "cents": 900,
+  "available": 0,
+  "version": 0
+ },
+ {
+  "id": "p31",
+  "group": "Jugos",
+  "name": "Jugo por confirmar",
+  "variant": "Natural",
+  "cents": 600,
+  "available": 0,
+  "version": 0
+ },
+ {
+  "id": "p32",
+  "group": "Jugos",
+  "name": "Jugo por confirmar",
+  "variant": "Con leche",
+  "cents": 900,
+  "available": 0,
+  "version": 0
+ },
+ {
+  "id": "p33",
+  "group": "Jugos",
+  "name": "Mango",
+  "variant": "Natural",
+  "cents": 600,
+  "available": 0,
+  "version": 0
+ },
+ {
+  "id": "p34",
+  "group": "Jugos",
+  "name": "Mango",
+  "variant": "Con leche",
+  "cents": 900,
+  "available": 0,
+  "version": 0
+ },
+ {
+  "id": "p35",
+  "group": "Cafés y mates",
+  "name": "Té",
+  "variant": "",
+  "cents": 200,
+  "available": 1,
+  "version": 0
+ },
+ {
+  "id": "p36",
+  "group": "Cafés y mates",
+  "name": "Anís",
+  "variant": "",
+  "cents": 200,
+  "available": 1,
+  "version": 0
+ },
+ {
+  "id": "p37",
+  "group": "Cafés y mates",
+  "name": "Manzanilla",
+  "variant": "",
+  "cents": 200,
+  "available": 1,
+  "version": 0
+ },
+ {
+  "id": "p38",
+  "group": "Cafés y mates",
+  "name": "Hierbaluisa",
+  "variant": "",
+  "cents": 200,
+  "available": 1,
+  "version": 0
+ },
+ {
+  "id": "p39",
+  "group": "Cafés y mates",
+  "name": "Cedrón",
+  "variant": "",
+  "cents": 200,
+  "available": 1,
+  "version": 0
+ },
+ {
+  "id": "p40",
+  "group": "Cafés y mates",
+  "name": "Café pasado",
+  "variant": "",
+  "cents": 200,
+  "available": 1,
+  "version": 0
+ },
+ {
+  "id": "p41",
+  "group": "Bebidas",
+  "name": "Limonada",
+  "variant": "½ L",
+  "cents": 400,
+  "available": 1,
+  "version": 0
+ },
+ {
+  "id": "p42",
+  "group": "Bebidas",
+  "name": "Limonada",
+  "variant": "1 L",
+  "cents": 800,
+  "available": 1,
+  "version": 0
+ },
+ {
+  "id": "p43",
+  "group": "Bebidas",
+  "name": "Limonada",
+  "variant": "1½ L",
+  "cents": 1200,
+  "available": 1,
+  "version": 0
+ },
+ {
+  "id": "p44",
+  "group": "Bebidas",
+  "name": "Chicha",
+  "variant": "½ L",
+  "cents": 400,
+  "available": 1,
+  "version": 0
+ },
+ {
+  "id": "p45",
+  "group": "Bebidas",
+  "name": "Chicha",
+  "variant": "1 L",
+  "cents": 800,
+  "available": 1,
+  "version": 0
+ },
+ {
+  "id": "p46",
+  "group": "Bebidas",
+  "name": "Chicha",
+  "variant": "1½ L",
+  "cents": 1200,
+  "available": 1,
+  "version": 0
+ },
+ {
+  "id": "p47",
+  "group": "Bebidas",
+  "name": "Maracuyá",
+  "variant": "½ L",
+  "cents": 400,
+  "available": 1,
+  "version": 0
+ },
+ {
+  "id": "p48",
+  "group": "Bebidas",
+  "name": "Maracuyá",
+  "variant": "1 L",
+  "cents": 800,
+  "available": 1,
+  "version": 0
+ },
+ {
+  "id": "p49",
+  "group": "Bebidas",
+  "name": "Maracuyá",
+  "variant": "1½ L",
+  "cents": 1200,
+  "available": 1,
+  "version": 0
+ },
+ {
+  "id": "p50",
+  "group": "Bebidas",
+  "name": "Gaseosa",
+  "variant": "Personal",
+  "cents": 250,
+  "available": 1,
+  "version": 0
+ },
+ {
+  "id": "p51",
+  "group": "Bebidas",
+  "name": "Gaseosa",
+  "variant": "Gordita",
+  "cents": 500,
+  "available": 1,
+  "version": 0
+ },
+ {
+  "id": "p52",
+  "group": "Bebidas",
+  "name": "Gaseosa",
+  "variant": "1 L",
+  "cents": 700,
+  "available": 1,
+  "version": 0
+ },
+ {
+  "id": "p53",
+  "group": "Bebidas",
+  "name": "Gaseosa",
+  "variant": "1½ L",
+  "cents": 900,
+  "available": 1,
+  "version": 0
+ },
+ {
+  "id": "p54",
+  "group": "Calientitos",
+  "name": "Naranjita",
+  "variant": "½ L",
+  "cents": 1000,
+  "available": 0,
+  "version": 0
+ },
+ {
+  "id": "p55",
+  "group": "Calientitos",
+  "name": "Naranjita",
+  "variant": "1 L",
+  "cents": 1800,
+  "available": 0,
+  "version": 0
+ },
+ {
+  "id": "p56",
+  "group": "Calientitos",
+  "name": "Maracuyá",
+  "variant": "½ L",
+  "cents": 1000,
+  "available": 0,
+  "version": 0
+ },
+ {
+  "id": "p57",
+  "group": "Calientitos",
+  "name": "Maracuyá",
+  "variant": "1 L",
+  "cents": 1800,
+  "available": 0,
+  "version": 0
+ },
+ {
+  "id": "p58",
+  "group": "Calientitos",
+  "name": "Clásico",
+  "variant": "½ L",
+  "cents": 1000,
+  "available": 0,
+  "version": 0
+ },
+ {
+  "id": "p59",
+  "group": "Calientitos",
+  "name": "Clásico",
+  "variant": "1 L",
+  "cents": 1800,
+  "available": 0,
+  "version": 0
+ },
+ {
+  "id": "p60",
+  "group": "Calientitos",
+  "name": "De la casa",
+  "variant": "½ L",
+  "cents": 1000,
+  "available": 0,
+  "version": 0
+ },
+ {
+  "id": "p61",
+  "group": "Calientitos",
+  "name": "De la casa",
+  "variant": "1 L",
+  "cents": 1800,
+  "available": 0,
+  "version": 0
+ }
+]
