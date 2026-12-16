@@ -33,13 +33,40 @@ async function api(req,env,url){
     if(!await verify(u,pw,db))fail(401,'Usuario o contraseña incorrectos.');
     const token=hex(crypto.getRandomValues(new Uint8Array(32)));
     await db.login(await digest(token),u,Date.now()+86400000);
-    return json({role:u},200,{'Set-Cookie':ck(token,86400)});
+    return json({role:u},200,{'Set-Cookie':ck(token,86400),'X-Comanda-Session':token});
   }
   const session=cookie && await db.session(await digest(cookie));
   if(!session)fail(401,'Inicia sesión para continuar.');
-  const role=session.role, waiter=()=>{if(role!=='mozo')fail(403,'Función reservada al mozo.')};
+  const role=session.role, waiter=()=>{if(role!=='mozo'&&role!=='dueno')fail(403,'Función reservada al mozo.')};
   if(p==='/api/me'&&get)return json({role});
   if(p==='/api/logout'&&post){await db.logout(await digest(cookie));return json({},200,{'Set-Cookie':ck('',0)})}
+  if(p==='/api/daily-menu'||p==='/api/daily-dish'||p==='/api/daily-sale'){
+    if(role!=='menus' && role!=='dueno')fail(403,'Acceso reservado a menús y al dueño.');
+    const today=new Date(Date.now()-5*3600000).toISOString().slice(0,10);
+    if(p==='/api/daily-menu' && get){
+      const date=url.searchParams.get('date')||today;
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(Date.parse(date))||new Date(date).toISOString().slice(0,10)!==date)fail(400,'Revisa la fecha.');
+      return json(await db.menuDay(date));
+    }
+    if(!post || b.date!==today)fail(409,'Selecciona la fecha de hoy para registrar cambios.');
+    const uuid=x=>typeof x==='string' && /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/.test(x);
+    if(!uuid(b.id))fail(400,'Plato inválido.');
+    const revision=whole(b.revision,0,2147483646);
+    if(p==='/api/daily-dish'){
+      const name=str(b.name,80,true),cents=whole(b.cents,1,1000000);
+      if(typeof b.available!=='boolean')fail(400,'Disponibilidad inválida.');
+      if(!await db.saveDish({id:b.id,service_day:today,name,cents,available:b.available},revision))fail(409,'El plato cambió. Actualiza y vuelve a intentar.');
+      return json({ok:true});
+    }
+    if(p==='/api/daily-sale'){
+      if(!uuid(b.request))fail(400,'Identificador de venta inválido.');
+      const qty=whole(b.qty,1,99);
+      if(!await db.sellDish(b.request,b.id,revision,qty))fail(409,'El plato o su precio cambió. Actualiza antes de vender.');
+      return json({ok:true});
+    }
+    fail(405,'Método no permitido.');
+  }
+  if(role==='menus')fail(403,'Esta cuenta es para la venta de menús.');
   if(p==='/api/menu'&&get){waiter();return json(await menu(db))}
   if(p==='/api/product'&&post){
     waiter();const id=str(b.id,50,true);if(!/^(p[0-9]+|x[a-f0-9-]{36})$/.test(id))fail(400,'Producto inválido.');
@@ -84,3 +111,4 @@ export default {async fetch(req,env){const url=new URL(req.url);try{
   const asset=ASSETS[url.pathname];if(!Array.isArray(asset)||req.method!=='GET')return new Response('No encontrado',{status:404});
   return new Response(asset[1],{headers:{'Content-Type':asset[0], 'Cache-Control':'no-cache','X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin'}});
 }catch(e){if(!e.status)console.error(e.message);return json({error:e.status?e.message:'No se pudo guardar o consultar. Vuelve a intentar.'},e.status||500)}}};
+

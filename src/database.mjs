@@ -7,6 +7,16 @@ export class HostedDatabase {
     const text=await response.text();return text?JSON.parse(text):[]
   }
   async accounts(){const rows=await this.rows("staff_accounts",{select:"role,salt,verifier"});return Object.fromEntries(rows.map(r=>[r.role,{s:r.salt,h:r.verifier}]))}
+  async menuDay(date){return this.rows('rpc/puerking_day',{},'POST',{p_day:date})}
+  async saveDish(dish,revision){
+    const rows=revision===0
+      ?await this.rows('menu_dishes',{on_conflict:'id'},'POST',dish,'resolution=ignore-duplicates,return=representation')
+      :await this.rows('menu_dishes',{id:'eq.'+dish.id,service_day:'eq.'+dish.service_day,revision:'eq.'+revision},'PATCH',{name:dish.name,cents:dish.cents,available:dish.available,revision:revision+1});
+    return rows.length===1;
+  }
+  async sellDish(request,id,revision,qty){
+    return this.rows('rpc/puerking_sell',{},'POST',{p_request:request,p_dish:id,p_revision:revision,p_qty:qty});
+  }
   async products(){return {results:await this.rows('products',{select:'data,version'})}}
   async session(t){return (await this.rows('sessions',{select:'role',token:'eq.'+t,expires:'gt.'+Date.now(),limit:1}))[0]}
   async login(token,role,expires){await this.rows('sessions',{expires:'lte.'+Date.now()},'DELETE',undefined,'return=minimal');await this.rows('sessions',{},'POST',{token,role,expires},'return=minimal')}
@@ -18,3 +28,4 @@ export class HostedDatabase {
   async insertOrder(row){await this.rows('orders',{on_conflict:'request_id'},'POST',row,'resolution=ignore-duplicates,return=minimal')}
   async changeStatus(id,previous,next){const rows=await this.rows('orders',{id:'eq.'+id,status:'eq.'+previous},'PATCH',{status:next,updated:new Date().toISOString()});return {meta:{changes:rows.length}}}
 }
+
