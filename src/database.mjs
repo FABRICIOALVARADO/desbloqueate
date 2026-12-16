@@ -7,6 +7,10 @@ export class HostedDatabase {
     const text=await response.text();return text?JSON.parse(text):[]
   }
   async accounts(){const rows=await this.rows("staff_accounts",{select:"role,salt,verifier"});return Object.fromEntries(rows.map(r=>[r.role,{s:r.salt,h:r.verifier}]))}
+  async salesReport(monthly,date,scope) {
+    const name=monthly?'puerking_calendar':'puerking_sales_report';
+    return this.rows('rpc/'+name,{},'POST',monthly?{p_start:date,p_scope:scope}:{p_day:date,p_scope:scope});
+  }
   async menuDay(date){return this.rows('rpc/puerking_day',{},'POST',{p_day:date})}
   async saveDish(dish,revision){
     const rows=revision===0
@@ -28,4 +32,5 @@ export class HostedDatabase {
   async insertOrder(row){await this.rows('orders',{on_conflict:'request_id'},'POST',row,'resolution=ignore-duplicates,return=minimal')}
   async changeStatus(id,previous,next){const rows=await this.rows('orders',{id:'eq.'+id,status:'eq.'+previous},'PATCH',{status:next,updated:new Date().toISOString()});return {meta:{changes:rows.length}}}
 }
+
 

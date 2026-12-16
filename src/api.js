@@ -30,18 +30,25 @@ async function api(req,env,url){
   const ck=(val,age)=>'king_session='+val+'; Path=/; HttpOnly; SameSite=Lax; Max-Age='+age+(url.protocol==='https:'?'; Secure':'');
   if(p==='/api/login'&&post){
     const u=str(b.user,32,true).toLowerCase(),pw=str(b.password,180,true);
-    if(!await verify(u,pw,db))fail(401,'Usuario o contraseña incorrectos.');
+    if(!['mozo','cocinero','menus'].includes(u)||!await verify(u,pw,db))fail(401,'Usuario o contraseña incorrectos.');
     const token=hex(crypto.getRandomValues(new Uint8Array(32)));
     await db.login(await digest(token),u,Date.now()+86400000);
     return json({role:u},200,{'Set-Cookie':ck(token,86400),'X-Comanda-Session':token});
   }
   const session=cookie && await db.session(await digest(cookie));
-  if(!session)fail(401,'Inicia sesión para continuar.');
-  const role=session.role, waiter=()=>{if(role!=='mozo'&&role!=='dueno')fail(403,'Función reservada al mozo.')};
+  if(!session||!['mozo','cocinero','menus'].includes(session.role))fail(401,'Inicia sesión para continuar.');
+  const role=session.role, waiter=()=>{if(role!=='mozo')fail(403,'Función reservada al mozo.')};
   if(p==='/api/me'&&get)return json({role});
   if(p==='/api/logout'&&post){await db.logout(await digest(cookie));return json({},200,{'Set-Cookie':ck('',0)})}
+  if(get && (p==='/api/calendar'||p==='/api/report')){
+    if(role==='cocinero')fail(403,'El calendario de ventas está disponible en salón y menús.');
+    const date=url.searchParams.get('date'), scope=url.searchParams.get('scope')||(role==='menus'?'menus':'todo');
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(date||'')||!Number.isFinite(Date.parse(date))||new Date(date).toISOString().slice(0,10)!==date)fail(400,'Fecha inválida.');
+    if(!['todo','salon','menus'].includes(scope)||(role==='menus'&&scope!=='menus'))fail(403,'Consulta fuera de tu área.');
+    return json(await db.salesReport(p==='/api/calendar',date,scope));
+  }
   if(p==='/api/daily-menu'||p==='/api/daily-dish'||p==='/api/daily-sale'){
-    if(role!=='menus' && role!=='dueno')fail(403,'Acceso reservado a menús y al dueño.');
+    if(role!=='menus')fail(403,'Función reservada a Venta de menús.');
     const today=new Date(Date.now()-5*3600000).toISOString().slice(0,10);
     if(p==='/api/daily-menu' && get){
       const date=url.searchParams.get('date')||today;
@@ -111,4 +118,5 @@ export default {async fetch(req,env){const url=new URL(req.url);try{
   const asset=ASSETS[url.pathname];if(!Array.isArray(asset)||req.method!=='GET')return new Response('No encontrado',{status:404});
   return new Response(asset[1],{headers:{'Content-Type':asset[0], 'Cache-Control':'no-cache','X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin'}});
 }catch(e){if(!e.status)console.error(e.message);return json({error:e.status?e.message:'No se pudo guardar o consultar. Vuelve a intentar.'},e.status||500)}}};
+
 
